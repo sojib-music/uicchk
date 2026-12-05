@@ -1,0 +1,22 @@
+# ১. ব্রাউজারে ডিরেক্টরি ফোল্ডার লিস্ট দেখা বন্ধ
+Options -Indexes
+
+# ২. সিক্রেট কনফিগ ফাইল সরাসরি ভিজিট ব্লক
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# ৩. স্টোরেজ ডিরেক্টরিতে স্ক্রিপ্ট এক্সিকিউশন ব্লক
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^storage/.*\.php$ - [F,L]
+</IfModule>
+
+# ৪. ফাইল আপলোড লিমিট (cPanel 1GB RAM অপটিমাইজেশন)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 25M
+    php_value post_max_size 30M
+    php_value max_execution_time 120
+    php_value memory_limit 128M
+</IfModule>
